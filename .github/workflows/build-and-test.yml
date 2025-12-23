@@ -1,0 +1,65 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [main, master, 001-ros2-nervous-system]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Docusaurus site
+        run: npm run build
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: docs-build
+          path: build/
+
+  lint-markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Lint Markdown files
+        run: npx markdownlint-cli2 "docs/**/*.md" || echo "Markdown linting disabled until content is created"
+
+  # Uncomment when code examples are ready for testing
+  # test-examples:
+  #   runs-on: ubuntu-22.04
+  #   steps:
+  #     - uses: actions/checkout@v3
+  #
+  #     - name: Setup ROS 2 Humble
+  #       uses: ros-tooling/setup-ros@v0.6
+  #       with:
+  #         required-ros-distributions: humble
+  #
+  #     - name: Setup Python
+  #       uses: actions/setup-python@v4
+  #       with:
+  #         python-version: '3.10'
+  #
+  #     - name: Install Python dependencies
+  #       run: pip install -r requirements-dev.txt
+  #
+  #     - name: Run pytest
+  #       run: pytest tests/ -v

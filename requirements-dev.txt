@@ -1,0 +1,18 @@
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Linting
+markdownlint-cli2>=0.8.0
+pylint>=2.17.0
+black>=23.7.0
+
+# Code examples - ROS 2 and AI integration
+# Note: rclpy requires ROS 2 installation
+# Install ROS 2 Humble first: https://docs.ros.org/en/humble/Installation.html
+rclpy>=3.3.0
+numpy>=1.24.0
+torch>=2.0.0
+
+# Optional: TensorFlow alternative to PyTorch
+# tensorflow>=2.13.0
